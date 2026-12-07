@@ -349,3 +349,15 @@ th { background: #F5F6F9; white-space: nowrap; }
 td.msg { min-width: 240px; font-family: var(--serif); line-height: 1.7; white-space: pre-wrap; }
 td.nowrap { white-space: nowrap; }
 .done-card > :not(.ribbon) { position: relative; }
+
+/* ---------- 완성 예시 이미지 ---------- */
+.preview { margin: 16px 0 0; }
+.preview img {
+  display: block; width: 100%; height: auto;
+  aspect-ratio: 16 / 9; object-fit: cover;
+  border-radius: 14px;
+  background: #D9DDE5;
+}
+.preview figcaption {
+  margin-top: 8px; font-size: 13px; color: var(--ink-faint); text-align: center;
+}
