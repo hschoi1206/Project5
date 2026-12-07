@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>관리자 | CEO 생존템 큐레이팅</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="demo-banner" id="demoBanner" hidden>데모 모드: 비밀번호는 demo 입니다.</div>
+  <main class="page admin-page">
+    <section class="admin-login" id="loginView">
+      <h1 class="hero-title" style="font-size:28px">관리자 열람</h1>
+      <form id="loginForm">
+        <label class="field">
+          <span class="field-label">비밀번호</span>
+          <input type="password" id="pw" autocomplete="current-password" required>
+        </label>
+        <p class="error" id="loginError" role="alert" hidden></p>
+        <button class="submit" type="submit" id="loginBtn">제출 내역 보기</button>
+      </form>
+    </section>
+
+    <section id="dataView" hidden>
+      <h1 class="hero-title" style="font-size:28px;margin:32px 0 8px">제출 내역</h1>
+      <p class="tally" id="summary"></p>
+      <div class="admin-toolbar">
+        <button class="btn btn-primary" id="csvBtn" type="button">CSV 다운로드</button>
+        <button class="btn" id="reloadBtn" type="button">새로고침</button>
+        <button class="btn" id="logoutBtn" type="button">잠그기</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>제출 시각</th><th>위원명</th><th>카테고리</th><th>아이템</th><th>메시지</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="config.js"></script>
+  <script src="assets/items.js"></script>
+  <script src="assets/api.js"></script>
+  <script src="assets/admin.js"></script>
+</body>
+</html>

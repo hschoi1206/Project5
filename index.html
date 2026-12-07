@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>경발협 위원 픽! 2027년 CEO 생존템 큐레이팅</title>
+  <meta name="description" content="CEO 오찬 선물, 위원 10명이 직장인 생존템을 하나씩 골라 상자를 채웁니다.">
+  <meta property="og:title" content="경발협 위원 픽! 2027년 CEO 생존템 큐레이팅">
+  <meta property="og:description" content="생존템 1가지를 찜하고 응원 메시지를 남겨주세요. 선착순입니다.">
+  <meta name="theme-color" content="#1E2742">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="demo-banner" id="demoBanner" hidden>데모 모드: 이 기기에만 저장됩니다. config.js에 API_URL을 넣으면 실제 운영됩니다.</div>
+
+  <main class="page" id="formView">
+    <header class="hero">
+      <p class="hero-kicker">경발협 위원 픽!</p>
+      <h1 class="hero-title">2027년 CEO<br>생존템 큐레이팅</h1>
+      <div class="memo">
+        <p>CEO 오찬 선물로 와인은 너무 뻔하고, 사장님께 고급 제품이 뭐가 부족하겠습니까.</p>
+        <p>고민 끝에 거창한 기념품 대신, 우리 위원들의 담백한 응원과 위트를 담아 ‘직장인 생존템’을 하나씩 모아드리려 합니다.</p>
+        <p>아래 리스트에서 <strong>1가지</strong>를 선택하고, 선정 이유나 2027년 응원 메시지를 짧게 남겨주세요!</p>
+        <p class="memo-note">구매 및 포장은 간사가 일괄 진행합니다.</p>
+      </div>
+    </header>
+
+    <section class="box-status" aria-labelledby="boxTitle">
+      <div class="box-head">
+        <h2 id="boxTitle" class="section-title">지금까지 채워진 상자</h2>
+        <button type="button" class="refresh" id="refreshBtn" aria-label="현황 새로고침">새로고침</button>
+      </div>
+      <div class="box" id="boxGrid" aria-hidden="true"></div>
+      <p class="tally" id="tally" aria-live="polite">현황을 불러오는 중…</p>
+      <ul class="legend">
+        <li><span class="dot dot-food"></span>먹을것</li>
+        <li><span class="dot dot-care"></span>힐링/케어</li>
+        <li><span class="dot dot-desk"></span>업무/데스크</li>
+      </ul>
+    </section>
+
+    <form id="pickForm" novalidate>
+      <fieldset class="items" id="itemList">
+        <legend class="section-title">생존템 고르기 <span class="hint">1개만 선택할 수 있어요</span></legend>
+        <!-- 카테고리별 그룹은 app.js 에서 렌더링 -->
+      </fieldset>
+
+      <section class="compose" id="compose" aria-labelledby="composeTitle">
+        <h2 id="composeTitle" class="section-title">응원 메시지 쓰기</h2>
+
+        <div class="picked" id="pickedBox">
+          <span class="picked-label">내가 고른 생존템</span>
+          <span class="picked-name" id="pickedName">아직 고르지 않았어요</span>
+        </div>
+
+        <div class="custom-fields" id="customFields" hidden>
+          <label class="field">
+            <span class="field-label">제안할 아이템명</span>
+            <input type="text" id="customName" maxlength="40" placeholder="예: 목 마사지 쿠션" autocomplete="off">
+          </label>
+          <label class="field">
+            <span class="field-label">카테고리</span>
+            <select id="customCategory">
+              <option value="">카테고리를 선택하세요</option>
+              <option value="food">먹을것</option>
+              <option value="care">힐링/케어</option>
+              <option value="desk">업무/데스크</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="field-label">위원명</span>
+          <input type="text" id="memberName" maxlength="20" placeholder="성함을 입력하세요" autocomplete="name" required>
+        </label>
+
+        <label class="field">
+          <span class="field-label">선정 이유 · 2027년 응원 메시지</span>
+          <textarea id="message" class="letter" rows="5" maxlength="500" placeholder="아이템을 고르면 예시 문구가 들어갑니다. 자유롭게 고쳐 쓰세요." required></textarea>
+          <span class="counter" id="counter">0 / 500</span>
+        </label>
+
+        <p class="error" id="formError" role="alert" hidden></p>
+
+        <button type="submit" class="submit" id="submitBtn">찜하고 제출하기</button>
+        <p class="fineprint">제출 후에는 수정할 수 없어요. 변경이 필요하면 간사에게 알려주세요.<br>다른 위원의 이름과 메시지는 공개되지 않습니다.</p>
+      </section>
+    </form>
+  </main>
+
+  <div class="dock" id="dock" hidden>
+    <span class="dock-name" id="dockName"></span>
+    <button type="button" class="dock-btn" id="dockBtn">메시지 쓰기</button>
+  </div>
+
+  <main class="page done" id="doneView" hidden tabindex="-1">
+    <div class="done-card">
+      <div class="ribbon" aria-hidden="true"></div>
+      <h1 class="done-title">참여해주셔서 감사합니다!</h1>
+      <p class="done-item" id="doneItem"></p>
+      <p class="done-copy">위원님의 생존템이 상자에 담겼습니다. 오찬 날 사장님께 잘 전달하겠습니다.</p>
+      <div class="box box-small" id="doneBox" aria-hidden="true"></div>
+      <p class="tally" id="doneTally"></p>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="assets/items.js"></script>
+  <script src="assets/api.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
