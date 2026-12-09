@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>상자 안쪽 A4 시안</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Nanum+Gothic+Coding:wght@400;700&display=swap"><style>
+@page { size: A4 landscape; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Gowun Dodum", sans-serif; color: #3B2B2B; word-break: keep-all; }
+.sheet { position: relative; width: 297mm; height: 210mm; overflow: hidden; break-after: page; padding: 20mm 22mm; }
+.sheet:last-child { break-after: auto; }
+b { font-family: "Jua", sans-serif; font-weight: 400; }
+
+/* ① 사용설명서 */
+.manual { display: flex; flex-direction: column; }
+.m-head { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 5mm; border-bottom: .8mm solid #3B2B2B; }
+.m-model { font-size: 3.4mm; color: #8C7F78; letter-spacing: .1mm; }
+.m-title { font-family: "Jua"; font-weight: 400; font-size: 13mm; line-height: 1.15; margin: 1.5mm 0 1.5mm; }
+.m-lead { font-family: "Jua"; font-size: 5.4mm; color: #B3243A; }
+.m-spec { font-size: 3.6mm; line-height: 1.75; text-align: right; color: #8C7F78; }
+.m-spec b { color: #3B2B2B; margin-right: 2mm; }
+.m-sub { font-family: "Jua"; font-size: 4.4mm; color: #2F5D3A; margin: 4.5mm 0 2.5mm; }
+.m-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(5, 1fr); column-gap: 12mm; flex: 1; }
+.m-row { display: flex; align-items: center; gap: 4mm; border-bottom: .25mm dashed #EAD7B7; }
+.m-no { flex: none; width: 8mm; height: 8mm; border-radius: 50%; background: #B3243A; color: #fff; display: grid; place-items: center; font-family: "Jua"; font-size: 4.2mm; }
+.m-body { display: flex; flex-direction: column; gap: .6mm; }
+.m-sit { font-size: 3.9mm; color: #8C7F78; }
+.m-item { font-family: "Jua"; font-size: 5.6mm; display: flex; align-items: baseline; gap: 2.5mm; }
+.m-who { font-family: "Gowun Dodum"; font-size: 3.4mm; color: #2F5D3A; }
+.m-foot { margin-top: 4mm; padding: 3mm 4mm; background: #FFF8EF; border-radius: 2mm; font-size: 3.4mm; display: flex; gap: 5mm; align-items: center; flex-wrap: nowrap; white-space: nowrap; }
+.m-foot b { color: #B3243A; font-size: 3.8mm; }
+.m-foot span::before { content: "· "; color: #B3243A; }
+
+/* ② 처방전 */
+.r-frame { display: grid; grid-template-columns: 78mm 1fr; gap: 10mm; height: 100%; border: .6mm solid #2F5D3A; border-radius: 3mm; padding: 9mm 10mm; }
+.r-side { display: flex; flex-direction: column; border-right: .3mm solid #EAD7B7; padding-right: 9mm; }
+.r-clinic { font-family: "Jua"; font-size: 4.2mm; color: #2F5D3A; }
+.r-title { font-family: "Jua"; font-weight: 400; font-size: 15mm; letter-spacing: 2mm; margin: 1mm 0 5mm; }
+.r-info { border-collapse: collapse; width: 100%; font-size: 3.9mm; }
+.r-info th { text-align: left; font-family: "Jua"; font-weight: 400; color: #8C7F78; width: 21mm; padding: 1.9mm 0; border-bottom: .25mm solid #EAD7B7; }
+.r-info td { padding: 1.9mm 0; border-bottom: .25mm solid #EAD7B7; }
+.r-note { margin-top: 5mm; font-size: 3.7mm; line-height: 1.65; }
+.r-note b { color: #2F5D3A; display: block; margin-bottom: 1mm; }
+.r-sign { margin-top: auto; display: flex; align-items: center; justify-content: space-between; font-family: "Jua"; font-size: 3.9mm; }
+.r-stamp { width: 22mm; height: 22mm; opacity: .9; }
+.r-main { display: flex; flex-direction: column; }
+.r-rx { font-family: "Jua"; font-size: 5.2mm; color: #B3243A; margin-bottom: 2.5mm; }
+.r-table { border-collapse: collapse; width: 100%; font-size: 3.8mm; }
+.r-table th { font-family: "Jua"; font-weight: 400; text-align: left; color: #fff; background: #2F5D3A; padding: 2mm 2.5mm; font-size: 3.7mm; }
+.r-table td { padding: 2.45mm 2.5mm; border-bottom: .25mm solid #EAD7B7; }
+.r-table tbody tr:nth-child(odd) td { background: #FFF8EF; }
+.r-no { width: 7mm; color: #8C7F78; font-family: "Jua"; }
+.r-item { font-family: "Jua"; font-size: 4.4mm; }
+.r-who { font-family: "Jua"; color: #B3243A; white-space: nowrap; }
+.r-warn { margin-top: auto; font-size: 3.4mm; color: #8C7F78; text-align: right; }
+
+/* ③ 영수증 */
+.receipt { display: grid; grid-template-columns: 1fr 92mm; gap: 18mm; align-items: center; background: #FFF8EF; }
+.t-left { padding-left: 6mm; }
+.t-kicker { font-family: "Jua"; font-size: 5mm; color: #2F5D3A; margin-bottom: 4mm; }
+.t-title { font-family: "Jua"; font-weight: 400; font-size: 21mm; line-height: 1.12; color: #B3243A; }
+.t-lead { margin-top: 7mm; font-size: 4.6mm; line-height: 1.75; max-width: 110mm; }
+.t-paper { position: relative; background: #fff; padding: 7mm 7mm 9mm; font-family: "Nanum Gothic Coding", monospace; font-size: 3.4mm; box-shadow: 0 .6mm 2mm rgba(59,43,43,.18); }
+.t-shop { text-align: center; font-weight: 700; font-size: 5mm; letter-spacing: .6mm; }
+.t-meta { text-align: center; font-size: 2.9mm; color: #8C7F78; margin-top: 1.5mm; line-height: 1.5; }
+.t-hr { border-top: .35mm dashed #3B2B2B; margin: 2.6mm 0; }
+.t-hr.thin { border-top-width: .2mm; margin: 1.6mm 0; opacity: .5; }
+.t-line { display: grid; grid-template-columns: 1fr 9mm 15mm; padding: .9mm 0; }
+.t-headrow { color: #8C7F78; font-size: 2.9mm; }
+.t-qty { text-align: center; }
+.t-who { text-align: right; }
+.t-sum { display: flex; justify-content: space-between; padding: .7mm 0; font-weight: 700; }
+.t-sum:nth-of-type(2) span:last-child { color: #B3243A; }
+.t-policy { text-align: center; font-size: 2.9mm; color: #8C7F78; line-height: 1.6; }
+.t-bar { display: block; width: 62mm; height: 9mm; margin: 3mm auto 1mm; }
+.t-thanks { text-align: center; font-size: 3mm; letter-spacing: 1mm; }
+.t-zig { position: absolute; left: 0; bottom: -3.9mm; width: 100%; height: 4mm; }
+</style></head><body><section class="sheet manual">
+  <header class="m-head">
+    <div>
+      <p class="m-model">MODEL CEO-2027 · 경발협 위원 10인 공동 개발</p>
+      <h1 class="m-title">CEO 생존 키트 사용설명서</h1>
+      <p class="m-lead">열어보시면, 내년이 조금 덜 피곤해집니다.</p>
+    </div>
+    <div class="m-spec">
+      <div><b>구성품</b> 생존템 10종</div>
+      <div><b>개발</b> 경발협 위원 10인</div>
+      <div><b>권장 사용법</b> 지칠 때 하나씩</div>
+    </div>
+  </header>
+  <p class="m-sub">이럴 땐, 이렇게 꺼내 쓰세요</p>
+  <ol class="m-list"><li class="m-row"><span class="m-no">1</span>
+          <span class="m-body"><span class="m-sit">출근 직후, 정신이 아직 출근 전일 때</span>
+          <span class="m-item">드립백 커피<span class="m-who">이동원 프로 추천</span></span></span></li><li class="m-row"><span class="m-no">2</span>
+          <span class="m-body"><span class="m-sit">오전 결재가 한꺼번에 몰려올 때</span>
+          <span class="m-item">정관장 에브리타임<span class="m-who">권정은 프로 추천</span></span></span></li><li class="m-row"><span class="m-no">3</span>
+          <span class="m-body"><span class="m-sit">서명하고 메모할 일이 끝이 없을 때</span>
+          <span class="m-item">볼펜<span class="m-who">조광기 프로 추천</span></span></span></li><li class="m-row"><span class="m-no">4</span>
+          <span class="m-body"><span class="m-sit">회의가 세 개 연달아 잡힌 날</span>
+          <span class="m-item">다크초콜릿<span class="m-who">김재록 프로 추천</span></span></span></li><li class="m-row"><span class="m-no">5</span>
+          <span class="m-body"><span class="m-sit">오후 3시, 커피는 이미 두 잔째일 때</span>
+          <span class="m-item">오설록 티<span class="m-who">최희성 프로 추천</span></span></span></li><li class="m-row"><span class="m-no">6</span>
+          <span class="m-body"><span class="m-sit">보고서 글씨가 뿌옇게 보일 때</span>
+          <span class="m-item">안경 클리너<span class="m-who">임병석 프로 추천</span></span></span></li><li class="m-row"><span class="m-no">7</span>
+          <span class="m-body"><span class="m-sit">말씀을 많이 하셔서 입술이 마를 때</span>
+          <span class="m-item">립밤<span class="m-who">백승연 프로 추천</span></span></span></li><li class="m-row"><span class="m-no">8</span>
+          <span class="m-body"><span class="m-sit">서류를 넘기다 손이 거칠어졌을 때</span>
+          <span class="m-item">핸드크림<span class="m-who">백현호 프로 추천</span></span></span></li><li class="m-row"><span class="m-no">9</span>
+          <span class="m-body"><span class="m-sit">피곤이 한 주 내내 쌓였을 때</span>
+          <span class="m-item">오쏘몰 이뮨<span class="m-who">윤진호 프로 추천</span></span></span></li><li class="m-row"><span class="m-no">10</span>
+          <span class="m-body"><span class="m-sit">딱 15분만 아무 생각 없이 쉬고 싶을 때</span>
+          <span class="m-item">모래시계<span class="m-who">이규호 프로 추천</span></span></span></li></ol>
+  <footer class="m-foot">
+    <b>주의사항</b>
+    <span>한 번에 다 쓰지 마시고, 지치실 때 하나씩</span>
+    <span>위원별 응원 카드가 함께 들어 있습니다</span>
+    <span>품질보증 2027.12.31까지 (연장 가능)</span>
+  </footer>
+</section><section class="sheet rx">
+  <div class="r-frame">
+    <aside class="r-side">
+      <p class="r-clinic">경발협 생존의원</p>
+      <h1 class="r-title">처 방 전</h1>
+      <table class="r-info">
+        <tr><th>환자</th><td>사장님</td></tr>
+        <tr><th>진단명</th><td>만성 바쁨, 결재 과다</td></tr>
+        <tr><th>처방일</th><td>2026년 12월</td></tr>
+        <tr><th>처방 기간</th><td>2027년 1년간</td></tr>
+      </table>
+      <div class="r-note">
+        <b>소견</b>
+        <p>무리하지 마시고, 오른쪽 처방을 하루 하나씩 지켜주십시오. 처방 효과는 꾸준히 복용하실 때 가장 큽니다.</p>
+      </div>
+      <div class="r-sign">
+        <span>처방의 · 경발협 위원 10인</span>
+        <svg viewBox="0 0 40 40" class="r-stamp"><g transform="rotate(-12 20 20)">
+          <circle cx="20" cy="20" r="17" fill="none" stroke="#B3243A" stroke-width="1.4"/>
+          <circle cx="20" cy="20" r="13.5" fill="none" stroke="#B3243A" stroke-width=".5"/>
+          <text x="20" y="18.2" text-anchor="middle" font-family="Jua" font-size="6.2" fill="#B3243A">경발협</text>
+          <text x="20" y="25.8" text-anchor="middle" font-family="Jua" font-size="6.2" fill="#B3243A">생존의원</text></g></svg>
+      </div>
+    </aside>
+    <div class="r-main">
+      <p class="r-rx">Rx 처방 내역</p>
+      <table class="r-table">
+        <thead><tr><th></th><th>처방 약품</th><th>용법 · 용량</th><th>처방의</th></tr></thead>
+        <tbody><tr><td class="r-no">1</td><td class="r-item">드립백 커피</td><td>1일 1포 · 출근 직후</td><td class="r-who">이동원</td></tr><tr><td class="r-no">2</td><td class="r-item">정관장 에브리타임</td><td>1일 1포 · 결재 몰리는 오전</td><td class="r-who">권정은</td></tr><tr><td class="r-no">3</td><td class="r-item">볼펜</td><td>수시로 · 서명이 필요할 때</td><td class="r-who">조광기</td></tr><tr><td class="r-no">4</td><td class="r-item">다크초콜릿</td><td>1회 1조각 · 연속 회의 후</td><td class="r-who">김재록</td></tr><tr><td class="r-no">5</td><td class="r-item">오설록 티</td><td>1일 1잔 · 오후 3시</td><td class="r-who">최희성</td></tr><tr><td class="r-no">6</td><td class="r-item">안경 클리너</td><td>필요 시 · 화면이 흐릴 때</td><td class="r-who">임병석</td></tr><tr><td class="r-no">7</td><td class="r-item">립밤</td><td>수시로 · 말씀 많이 하신 날</td><td class="r-who">백승연</td></tr><tr><td class="r-no">8</td><td class="r-item">핸드크림</td><td>1일 2회 이상 · 서류 넘긴 후</td><td class="r-who">백현호</td></tr><tr><td class="r-no">9</td><td class="r-item">오쏘몰 이뮨</td><td>1일 1병 · 피곤이 쌓인 주</td><td class="r-who">윤진호</td></tr><tr><td class="r-no">10</td><td class="r-item">모래시계</td><td>1일 1회 · 15분간 아무것도 하지 않기</td><td class="r-who">이규호</td></tr></tbody>
+      </table>
+      <p class="r-warn">본 처방은 부작용이 없으며, 웃음이 날 수 있습니다.</p>
+    </div>
+  </div>
+</section><section class="sheet receipt">
+  <div class="t-left">
+    <p class="t-kicker">경발협 위원 10인이 사장님께</p>
+    <h1 class="t-title">결제는<br>응원으로<br>끝났습니다</h1>
+    <p class="t-lead">위원 10명이 평소 직접 쓰고 먹는 생존템을 하나씩 골라 담았습니다. 지치실 때 하나씩 꺼내 쓰세요.</p>
+  </div>
+  <div class="t-paper">
+    <p class="t-shop">경발협 생존상회</p>
+    <p class="t-meta">주문번호 2027-0001<br>2026.12 · 경영발전협의회 위원 10인</p>
+    <div class="t-hr"></div>
+    <div class="t-line t-headrow"><span>품목</span><span class="t-qty">수량</span><span class="t-who">담은 사람</span></div>
+    <div class="t-hr thin"></div>
+    <div class="t-line"><span>드립백 커피</span><span class="t-qty">1</span><span class="t-who">이동원</span></div><div class="t-line"><span>정관장 에브리타임</span><span class="t-qty">1</span><span class="t-who">권정은</span></div><div class="t-line"><span>볼펜</span><span class="t-qty">1</span><span class="t-who">조광기</span></div><div class="t-line"><span>다크초콜릿</span><span class="t-qty">1</span><span class="t-who">김재록</span></div><div class="t-line"><span>오설록 티</span><span class="t-qty">1</span><span class="t-who">최희성</span></div><div class="t-line"><span>안경 클리너</span><span class="t-qty">1</span><span class="t-who">임병석</span></div><div class="t-line"><span>립밤</span><span class="t-qty">1</span><span class="t-who">백승연</span></div><div class="t-line"><span>핸드크림</span><span class="t-qty">1</span><span class="t-who">백현호</span></div><div class="t-line"><span>오쏘몰 이뮨</span><span class="t-qty">1</span><span class="t-who">윤진호</span></div><div class="t-line"><span>모래시계</span><span class="t-qty">1</span><span class="t-who">이규호</span></div>
+    <div class="t-hr"></div>
+    <div class="t-sum"><span>합계</span><span>10종 / 10개</span></div>
+    <div class="t-sum"><span>결제 금액</span><span>응원 10인분</span></div>
+    <div class="t-sum"><span>결제 수단</span><span>진심 (일시불)</span></div>
+    <div class="t-hr"></div>
+    <p class="t-policy">교환·환불 불가 (진심이라서)<br>유효기간 2027.12.31 · 자동 연장</p>
+    <svg viewBox="0 0 62 10" class="t-bar" preserveAspectRatio="none"><g fill="#3B2B2B"><rect x="0" y="0" width="0.4" height="10"/><rect x="1.0" y="0" width="0.4" height="10"/><rect x="1.8" y="0" width="0.7" height="10"/><rect x="3.0999999999999996" y="0" width="0.4" height="10"/><rect x="4.1" y="0" width="0.4" height="10"/><rect x="5.1" y="0" width="0.4" height="10"/><rect x="6.1" y="0" width="0.7" height="10"/><rect x="7.699999999999999" y="0" width="0.4" height="10"/><rect x="9.0" y="0" width="0.7" height="10"/><rect x="10.3" y="0" width="0.4" height="10"/><rect x="11.3" y="0" width="0.7" height="10"/><rect x="12.600000000000001" y="0" width="0.4" height="10"/><rect x="13.400000000000002" y="0" width="0.7" height="10"/><rect x="14.700000000000003" y="0" width="0.4" height="10"/><rect x="15.700000000000003" y="0" width="1.0" height="10"/><rect x="17.300000000000004" y="0" width="0.4" height="10"/><rect x="18.300000000000004" y="0" width="0.7" height="10"/><rect x="19.900000000000006" y="0" width="0.7" height="10"/><rect x="21.500000000000007" y="0" width="0.4" height="10"/><rect x="22.300000000000008" y="0" width="0.4" height="10"/><rect x="23.300000000000008" y="0" width="1.0" height="10"/><rect x="24.90000000000001" y="0" width="0.4" height="10"/><rect x="25.90000000000001" y="0" width="1.0" height="10"/><rect x="27.50000000000001" y="0" width="0.4" height="10"/><rect x="28.30000000000001" y="0" width="0.7" height="10"/><rect x="29.900000000000013" y="0" width="0.4" height="10"/><rect x="30.700000000000014" y="0" width="1.0" height="10"/><rect x="32.100000000000016" y="0" width="1.0" height="10"/><rect x="33.500000000000014" y="0" width="0.4" height="10"/><rect x="34.30000000000001" y="0" width="0.4" height="10"/><rect x="35.30000000000001" y="0" width="0.4" height="10"/><rect x="36.60000000000001" y="0" width="0.4" height="10"/><rect x="37.900000000000006" y="0" width="0.4" height="10"/><rect x="39.2" y="0" width="0.4" height="10"/><rect x="40.2" y="0" width="1.0" height="10"/><rect x="41.6" y="0" width="0.4" height="10"/><rect x="42.4" y="0" width="0.4" height="10"/><rect x="43.699999999999996" y="0" width="0.7" height="10"/><rect x="45.3" y="0" width="0.7" height="10"/><rect x="46.9" y="0" width="0.7" height="10"/><rect x="48.5" y="0" width="1.0" height="10"/><rect x="50.1" y="0" width="1.0" height="10"/><rect x="51.5" y="0" width="1.0" height="10"/><rect x="53.1" y="0" width="0.4" height="10"/><rect x="54.1" y="0" width="0.7" height="10"/><rect x="55.2" y="0" width="0.4" height="10"/><rect x="56.2" y="0" width="0.7" height="10"/><rect x="57.800000000000004" y="0" width="0.4" height="10"/><rect x="58.6" y="0" width="0.7" height="10"/><rect x="60.2" y="0" width="0.4" height="10"/><rect x="61.0" y="0" width="0.4" height="10"/></g></svg>
+    <p class="t-thanks">THANK YOU, CEO</p>
+    <svg viewBox="0 0 90 4" class="t-zig" preserveAspectRatio="none"><path d="M0,0 L1.5,4 L3,0 L4.5,4 L6,0 L7.5,4 L9,0 L10.5,4 L12,0 L13.5,4 L15,0 L16.5,4 L18,0 L19.5,4 L21,0 L22.5,4 L24,0 L25.5,4 L27,0 L28.5,4 L30,0 L31.5,4 L33,0 L34.5,4 L36,0 L37.5,4 L39,0 L40.5,4 L42,0 L43.5,4 L45,0 L46.5,4 L48,0 L49.5,4 L51,0 L52.5,4 L54,0 L55.5,4 L57,0 L58.5,4 L60,0 L61.5,4 L63,0 L64.5,4 L66,0 L67.5,4 L69,0 L70.5,4 L72,0 L73.5,4 L75,0 L76.5,4 L78,0 L79.5,4 L81,0 L82.5,4 L84,0 L85.5,4 L87,0 L88.5,4 L90,0  L90,0 Z" fill="#fff"/></svg>
+  </div>
+</section></body></html>
